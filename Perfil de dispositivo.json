@@ -1,0 +1,197 @@
+{
+  "name": "esp32_mqtt_proyecto",
+  "description": "",
+  "image": null,
+  "type": "DEFAULT",
+  "transportType": "DEFAULT",
+  "provisionType": "DISABLED",
+  "defaultRuleChainId": {
+    "entityType": "RULE_CHAIN",
+    "id": "49f302c0-eb27-11f0-80c0-fdc442896b74"
+  },
+  "defaultDashboardId": null,
+  "defaultQueueName": null,
+  "provisionDeviceKey": null,
+  "firmwareId": null,
+  "softwareId": null,
+  "defaultEdgeRuleChainId": null,
+  "default": false,
+  "profileData": {
+    "configuration": {
+      "type": "DEFAULT"
+    },
+    "transportConfiguration": {
+      "type": "DEFAULT"
+    },
+    "provisionConfiguration": {
+      "type": "DISABLED",
+      "provisionDeviceSecret": null
+    },
+    "alarms": [
+      {
+        "id": "ef22823a-3cfb-aff1-72c3-b6c186e845ed",
+        "alarmType": "Baja Eficiencia de Turno",
+        "createRules": {
+          "CRITICAL": {
+            "condition": {
+              "condition": [
+                {
+                  "key": {
+                    "type": "TIME_SERIES",
+                    "key": "event"
+                  },
+                  "valueType": "STRING",
+                  "value": null,
+                  "predicate": {
+                    "type": "STRING",
+                    "operation": "EQUAL",
+                    "value": {
+                      "defaultValue": "shift_end",
+                      "userValue": null,
+                      "dynamicValue": null
+                    },
+                    "ignoreCase": true
+                  }
+                },
+                {
+                  "key": {
+                    "type": "TIME_SERIES",
+                    "key": "kpi_cumplimiento"
+                  },
+                  "valueType": "NUMERIC",
+                  "value": null,
+                  "predicate": {
+                    "type": "NUMERIC",
+                    "operation": "LESS",
+                    "value": {
+                      "defaultValue": 74.9,
+                      "userValue": null,
+                      "dynamicValue": null
+                    }
+                  }
+                }
+              ],
+              "spec": {
+                "type": "SIMPLE"
+              }
+            },
+            "schedule": null,
+            "alarmDetails": "shift_number = ${shift_number}\n\nkpi_cumplimiento  = ${kpi_cumplimiento}\n\nkpi_meta_acc = ${kpi_meta_acc}\n\nkpi_real_acc = ${kpi_real_acc}\n\nc0_efficiency_pct = ${c0_efficiency_pct}\nc1_efficiency_pct = ${c1_efficiency_pct}\nc2_efficiency_pct = ${c2_efficiency_pct}",
+            "dashboardId": {
+              "entityType": "DASHBOARD",
+              "id": "5c710e20-ec2a-11f0-b159-2532e8901ddd"
+            }
+          },
+          "MAJOR": {
+            "condition": {
+              "condition": [
+                {
+                  "key": {
+                    "type": "TIME_SERIES",
+                    "key": "event"
+                  },
+                  "valueType": "STRING",
+                  "value": null,
+                  "predicate": {
+                    "type": "STRING",
+                    "operation": "EQUAL",
+                    "value": {
+                      "defaultValue": "shift_end",
+                      "userValue": null,
+                      "dynamicValue": null
+                    },
+                    "ignoreCase": true
+                  }
+                },
+                {
+                  "key": {
+                    "type": "TIME_SERIES",
+                    "key": "kpi_cumplimiento"
+                  },
+                  "valueType": "NUMERIC",
+                  "value": null,
+                  "predicate": {
+                    "type": "NUMERIC",
+                    "operation": "GREATER",
+                    "value": {
+                      "defaultValue": 74.9,
+                      "userValue": null,
+                      "dynamicValue": null
+                    }
+                  }
+                },
+                {
+                  "key": {
+                    "type": "TIME_SERIES",
+                    "key": "kpi_cumplimiento"
+                  },
+                  "valueType": "NUMERIC",
+                  "value": null,
+                  "predicate": {
+                    "type": "NUMERIC",
+                    "operation": "LESS",
+                    "value": {
+                      "defaultValue": 90,
+                      "userValue": null,
+                      "dynamicValue": null
+                    }
+                  }
+                }
+              ],
+              "spec": {
+                "type": "SIMPLE"
+              }
+            },
+            "schedule": null,
+            "alarmDetails": "shift_number = ${shift_number}\n\nkpi_cumplimiento  = ${kpi_cumplimiento}\n\nkpi_meta_acc = ${kpi_meta_acc}\n\nkpi_real_acc = ${kpi_real_acc}\n\nc0_efficiency_pct = ${c0_efficiency_pct}\nc1_efficiency_pct = ${c1_efficiency_pct}\nc2_efficiency_pct = ${c2_efficiency_pct}",
+            "dashboardId": {
+              "entityType": "DASHBOARD",
+              "id": "5c710e20-ec2a-11f0-b159-2532e8901ddd"
+            }
+          }
+        },
+        "clearRule": {
+          "condition": {
+            "condition": [
+              {
+                "key": {
+                  "type": "TIME_SERIES",
+                  "key": "event"
+                },
+                "valueType": "STRING",
+                "value": null,
+                "predicate": {
+                  "type": "STRING",
+                  "operation": "EQUAL",
+                  "value": {
+                    "defaultValue": "shift_end",
+                    "userValue": null,
+                    "dynamicValue": null
+                  },
+                  "ignoreCase": true
+                }
+              }
+            ],
+            "spec": {
+              "type": "SIMPLE"
+            }
+          },
+          "schedule": {
+            "type": "CUSTOM",
+            "endsOn": "${alarmCreatedTime + 240000}"
+          },
+          "alarmDetails": null,
+          "dashboardId": {
+            "entityType": "DASHBOARD",
+            "id": "5c710e20-ec2a-11f0-b159-2532e8901ddd"
+          }
+        },
+        "propagate": false,
+        "propagateToOwner": false,
+        "propagateToOwnerHierarchy": false,
+        "propagateToTenant": false,
+        "propagateRelationTypes": null
+      }
+    ]
+  }
+}
